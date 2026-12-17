@@ -18,12 +18,6 @@ const ateliers = [
     color: "red",
   },
   {
-    title: "Potager",
-    text: "Semis, récolte et découverte du cycle des plantes dans le jardin de Bab Rayan.",
-    icon: "leaf",
-    color: "green",
-  },
-  {
     title: "Poterie",
     text: "Modelage à la main et initiation au tournage sous la supervision de nos artisans.",
     icon: "pot",
@@ -38,30 +32,32 @@ const ateliers = [
   },
 ];
 
+// Infos communes aux 3 formules, affichées une seule fois
+const formulaCommonInfo = [
+  "Enfants de 4 à 12 ans",
+  "2 ateliers au choix, 1h par atelier",
+  "2 groupes alternés",
+  "Encadrement dédié et transitions incluses",
+];
+
 const formulas = [
   {
-    age: "4 - 8 ans",
-    name: "Parcours Découverte",
-    subtitle: "2 ateliers au choix parmi 4, 1h chacun",
-    price: "140",
+    name: "Poterie & Arts plastiques et DIY",
+    price: "120",
     accent: "dark",
-    points: [
-      "L'école choisit 2 ateliers parmi les 4 univers",
-      "Format court, adapté au rythme des plus jeunes",
-      "Encadrement dédié et transitions incluses",
-    ],
+    points: ["Modelage à la main et créations DIY"],
   },
   {
-    age: "8 - 12 ans",
-    name: "Parcours Immersion",
-    subtitle: "1 atelier approfondi au choix, 1h30",
-    price: "150",
+    name: "Pâtisserie & Arts plastiques et DIY",
+    price: "120",
     accent: "red",
-    points: [
-      "Un atelier plus élaboré, techniques approfondies",
-      "Format long pour aller au bout d'une réalisation",
-      "Groupes encadrés par des prestataires confirmés",
-    ],
+    points: ["Recette préparée et dégustée sur place"],
+  },
+  {
+    name: "Poterie & Pâtisserie",
+    price: "140",
+    accent: "dark",
+    points: ["Modelage à la main et recette dégustée sur place"],
   },
 ];
 
@@ -108,9 +104,8 @@ const Icons = [
 ];
 
 function maxAteliersFor(formule) {
-  if (formule.includes("Immersion")) return 1;
-  if (formule.includes("Découverte")) return 2;
-  return 4;
+  if (formule === "Prestation sur mesure") return 3;
+  return 2;
 }
 
 function getTodayDateValue() {
@@ -174,7 +169,7 @@ export default function Home() {
   const [status, setStatus] = useState({ type: "", message: "" });
   const [notification, setNotification] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formule, setFormule] = useState("Parcours Découverte (4-8 ans)");
+  const [formule, setFormule] = useState("Poterie & Arts plastiques et DIY");
   const [selectedAteliers, setSelectedAteliers] = useState([]);
 
   const maxAteliers = useMemo(() => maxAteliersFor(formule), [formule]);
@@ -235,7 +230,7 @@ export default function Home() {
       }
 
       form.reset();
-      setFormule("Parcours Découverte (4-8 ans)");
+      setFormule("Poterie & Arts plastiques et DIY");
       setSelectedAteliers([]);
       setModalOpen(false);
       setStatus({
@@ -396,8 +391,8 @@ export default function Home() {
               <span className="panel-kicker">01</span>
               <h3>Choisir</h3>
               <p>
-                Découverte, Immersion ou formule sur mesure selon l'âge et le
-                rythme de la classe.
+                Trois formules à 2 ateliers, ou une prestation sur mesure selon
+                le rythme de la classe.
               </p>
               <div className="paper-sticker">4 ateliers</div>
             </div>
@@ -455,8 +450,7 @@ export default function Home() {
 
         <section className="section" id="ateliers">
           <div className="section-heading">
-            <span className="eyebrow">Les ateliers</span>
-            <h2>Quatre univers pour apprendre avec les mains.</h2>
+            <span className="eyebrow">Les ateliers</span> <br/><br/>
             <p>
               Les ateliers sont encadrés par des prestataires qualifiés (chefs
               pâtissiers, art-thérapeutes, éducateurs confirmés) et sont
@@ -484,7 +478,6 @@ export default function Home() {
         <section className="section formulas-section" id="formules">
           <div className="section-heading">
             <span className="eyebrow">Formules & tarifs</span>
-            <h2>Deux parcours selon l'âge du groupe.</h2>
             <p>
               Tarif par enfant, groupe scolaire. Les créneaux peuvent être
               adaptés sur demande.
@@ -497,15 +490,24 @@ export default function Home() {
             </div>
           </div>
 
+          <div className="formula-common">
+            <span className="formula-common-title">
+              Pour les 3 formules
+            </span>
+            <ul>
+              {formulaCommonInfo.map((info) => (
+                <li key={info}>{info}</li>
+              ))}
+            </ul>
+          </div>
+
           <div className="formula-grid">
             {formulas.map((item) => (
               <article
                 className={`formula-card ${item.accent}`}
                 key={item.name}
               >
-                <span className="formula-age">{item.age}</span>
                 <h3>{item.name}</h3>
-                <p>{item.subtitle}</p>
                 <div className="price">
                   <strong>{item.price}</strong>
                   <span>MAD / enfant</span>
@@ -560,12 +562,16 @@ export default function Home() {
 
           <div className="practical-grid">
             <div>
-              <span>Découverte</span>
-              <strong>2h, 2 ateliers</strong>
+              <span>Âge</span>
+              <strong>4 - 12 ans</strong>
             </div>
             <div>
-              <span>Immersion</span>
-              <strong>1h30, 1 atelier</strong>
+              <span>Format</span>
+              <strong>2 ateliers, 1h chacun</strong>
+            </div>
+            <div>
+              <span>Groupes</span>
+              <strong>2 groupes alternés</strong>
             </div>
             <div>
               <span>Pâtisserie</span>
@@ -799,11 +805,14 @@ export default function Home() {
                     value={formule}
                     onChange={handleFormulaChange}
                   >
-                    <option value="Parcours Découverte (4-8 ans)">
-                      Parcours Découverte - 4 à 8 ans
+                    <option value="Poterie & Arts plastiques et DIY">
+                      Poterie & Arts plastiques et DIY - 120 MAD
                     </option>
-                    <option value="Parcours Immersion (8-12 ans)">
-                      Parcours Immersion - 8 à 10 ans
+                    <option value="Pâtisserie & Arts plastiques et DIY">
+                      Pâtisserie & Arts plastiques et DIY - 120 MAD
+                    </option>
+                    <option value="Poterie & Pâtisserie">
+                      Poterie & Pâtisserie - 140 MAD
                     </option>
                     <option value="Prestation sur mesure">
                       Prestation sur mesure
