@@ -13,19 +13,19 @@ import {
 const ateliers = [
   {
     title: "Arts plastiques & DIY",
-    text: "Peinture, collage, exploration des matières et petites créations à assembler.",
+    text: "Un atelier créatif pour explorer les couleurs, les matières et les techniques à travers la peinture, le collage et la réalisation de petites créations originales.",
     icon: "palette",
     color: "red",
   },
   {
     title: "Poterie",
-    text: "Modelage à la main et initiation au tournage sous la supervision de nos artisans.",
+    text: "Initiation au modelage à la main et au tournage, pour découvrir les gestes et les techniques de la poterie, accompagnée par nos artisans experts.",
     icon: "pot",
     color: "cream",
   },
   {
     title: "Pâtisserie",
-    text: "Recette simple préparée et dégustée sur place, encadrée par le CFI.",
+    text: "Un moment gourmand et convivial animé par notre chef pâtissier et les stagiaires du CFI Bab Rayan. Les participants mettent la main à la pâte en réalisant une recette simple et accessible, avant de savourer leurs créations sur place. Au programme : décoration de cupcakes, confection de cookies, madeleines, muffins et autres douceurs.",
     icon: "cake",
     color: "gold",
     // tag: "12 enfants maximum",
@@ -35,29 +35,32 @@ const ateliers = [
 // Infos communes aux 3 formules, affichées une seule fois
 const formulaCommonInfo = [
   "Enfants de 4 à 12 ans",
-  "2 ateliers au choix, 1h par atelier",
+  "2 ateliers, 1h par atelier",
   "2 groupes alternés",
-  "Encadrement dédié et transitions incluses",
+  "Encadrement dédié",
 ];
 
 const formulas = [
   {
     name: "Poterie & Arts plastiques et DIY",
+    parts: ["Poterie", "Arts plastiques & DIY"],
     price: "120",
     accent: "dark",
-    points: ["Modelage à la main et créations DIY"],
+    // points: ["Modelage à la main et créations DIY"],
   },
   {
     name: "Pâtisserie & Arts plastiques et DIY",
+    parts: ["Pâtisserie", "Arts plastiques & DIY"],
     price: "120",
     accent: "red",
-    points: ["Recette préparée et dégustée sur place"],
+    // points: ["Recette préparée et dégustée sur place"],
   },
   {
     name: "Poterie & Pâtisserie",
+    parts: ["Poterie", "Pâtisserie"],
     price: "140",
     accent: "dark",
-    points: ["Modelage à la main et recette dégustée sur place"],
+    // points: ["Modelage à la main et recette dégustée sur place"],
   },
 ];
 
@@ -69,10 +72,6 @@ const galleryImages = [
   {
     src: "/images/pic1.jpeg",
     alt: "Enfant accompagné par une encadrante pendant un atelier créatif",
-  },
-  {
-    src: "/images/pic2.jpeg",
-    alt: "Enfant souriant pendant une activité peinture",
   },
   {
     src: "/images/activite.jpeg",
@@ -502,21 +501,27 @@ export default function Home() {
           </div>
 
           <div className="formula-grid">
-            {formulas.map((item) => (
+            {formulas.map((item, index) => (
               <article
                 className={`formula-card ${item.accent}`}
                 key={item.name}
               >
-                <h3>{item.name}</h3>
+                <span className="formula-number">0{index + 1}</span>
+                <span className="formula-label">Formule</span>
+                <div className="formula-parts">
+                  <span className="formula-chip">{item.parts[0]}</span>
+                  <span className="formula-plus">+</span>
+                  <span className="formula-chip">{item.parts[1]}</span>
+                </div>
                 <div className="price">
                   <strong>{item.price}</strong>
                   <span>MAD / enfant</span>
                 </div>
-                <ul>
+                {/* <ul>
                   {item.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
-                </ul>
+                </ul> */}
               </article>
             ))}
           </div>
